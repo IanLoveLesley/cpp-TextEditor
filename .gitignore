@@ -1,0 +1,13 @@
+# CLion 和 CMake 缓存目录
+.idea/
+cmake-build-*/
+build/
+
+# 编译产生的二进制文件
+*.exe
+*.obj
+*.dll
+*.o
+
+# 其他临时文件
+*.log
