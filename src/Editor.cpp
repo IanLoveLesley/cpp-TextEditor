@@ -109,4 +109,11 @@ void Editor::display() {
     for (int i=0;i<length;i++) {
         cout << content[i];
     }
+    cout<<endl<<"----------------"<<endl<<"Current Timestamp: "<<time(0)<<endl;
+    cout << "[Ctrl+Z: Undo] [Ctrl+Y: Redo] [Ctrl+T: Rollback 10s]" << endl;
+}
+void Editor::rollbackTo(time_t targetTime) {
+    while (!undoStack.isEmpty() && undoStack.top_num().timestamp > targetTime) {
+        undo();
+    }
 }

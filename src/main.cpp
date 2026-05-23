@@ -32,6 +32,14 @@ int main() {
 			case 27: // ESC
 				return 0;
 
+			case 20: { // Ctrl + T
+				time_t now = time(0);
+				time_t tenSecondsAgo = now - 10; //回到十秒前
+				editor.rollbackTo(tenSecondsAgo);
+				editor.display();
+				break;
+			}
+
 			default:
 				if (c >= 32 && c <= 126) {
 					editor.handleInput(c);

@@ -6,16 +6,19 @@
 #define 文本编辑器_EDITOR_H
 #include "MyStack.h"
 #include <cassert>
+#include <ctime>
 
-struct Action{
-	int type; //type=0为插入，1为删除
+struct Action {
+	int type;
 	char data;
-	int batch_id; // 批次号：用于合并连续操作
+	int batch_id;
+	time_t timestamp;
 
-	Action(){}
-	Action(int t, char d, int b):type(t), data(d), batch_id(b){}
+	Action() {}
+	Action(int t, char d, int b) : type(t), data(d), batch_id(b) {
+		timestamp = time(0);
+	}
 };
-
 class Editor {
 private:
 	char content[1024];
@@ -33,6 +36,7 @@ public:
 	void handleInput(char c);
 	void handleBackspace();
 	void display();
+	void rollbackTo(time_t targetTime);
 };
 
 #endif //文本编辑器_EDITOR_H
