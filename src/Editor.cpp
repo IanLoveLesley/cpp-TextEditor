@@ -16,7 +16,6 @@ Editor::Editor() :length(0), current_batch_id(0), last_action_type(-1){
 void Editor::handleInput(char c) {
     assert(length<1024);
 
-    // 动作切换时更新批次
     if (last_action_type != 0) {
         current_batch_id++;
     }
@@ -29,14 +28,13 @@ void Editor::handleInput(char c) {
     undoStack.push(input);
     redoStack.clear();
 
-    // 遇到空格强制断开批次
     if (c == ' ') {
         last_action_type = -1;
     }
 }
 
 void Editor::handleBackspace() {
-    if(length <= 0) return; // 替换assert防止空文本退格崩溃
+    if(length <= 0) return;
 
     if (last_action_type != 1) {
         current_batch_id++;
@@ -59,7 +57,6 @@ void Editor::undo() {
 
     int target_batch = undoStack.top_num().batch_id;
 
-    // 相同批次连续出栈撤销
     while (!undoStack.isEmpty() && undoStack.top_num().batch_id == target_batch) {
         Action move = undoStack.top_num();
         undoStack.pop();

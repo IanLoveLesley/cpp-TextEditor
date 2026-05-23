@@ -39,7 +39,6 @@ int main() {
 				break;
 		}
 
-		//刷新屏幕
 		editor.display();
 	}
 
