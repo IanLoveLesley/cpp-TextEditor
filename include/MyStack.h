@@ -16,7 +16,8 @@ class MyStack{
 	MyStack(){
 		top = -1;
 	}
-	bool push(T x){
+	// 从仅进行值的复制，改为传不可修改的常引用，在一定程度上降低内存开销
+	bool push(const T& x){
 		if(top >= MAX - 1){
 			return false;
 		}

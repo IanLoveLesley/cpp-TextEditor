@@ -28,7 +28,7 @@ void Editor::handleInput(char c) {
     content[length] = c;
     length++;
 
-    // 这里为什么要把对象先生成好再push进去？
+    // 这里把对象先生成好再push进去，可能会有一点性能损失。这是我们改进的目标。
     Action input(INSERT, c, current_batch_id);
     undoStack.push(input);
     redoStack.clear(); // 作为新的正常输入，触发 redoStack 的自动清空
