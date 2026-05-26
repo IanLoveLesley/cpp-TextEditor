@@ -14,7 +14,9 @@ Editor::Editor() :length(0), current_batch_id(0), last_action_type(-1){
 }
 
 void Editor::handleInput(char c) {
-    assert(length<1024);
+    // assert(length<1024);
+    // 避免程序在release版本中闪退，这里只需对新的输入不作响应即可
+    if (length >= CONTENT_LENGTH - 1) return;
 
     // 如果前面为连续输入（不包括空格），那么该操作与前面操作处于同一批中
     // 否则不属于同一批，需要执行下面的 if 语句
