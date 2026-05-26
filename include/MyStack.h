@@ -1,10 +1,11 @@
 //
 // Created by Ian on 2026/5/21.
+// forked by corn on May 26, 2026
 //
 
 #ifndef 文本编辑器_MYSTACK_H
 #define 文本编辑器_MYSTACK_H
-const int MAX = 100;
+const int MAX = 2048; // 由 100 增大到 2048， 避免 undo stack 过满造成异常
 #include <cassert>
 
 template<class T>

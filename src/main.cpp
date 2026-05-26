@@ -14,10 +14,10 @@ int main() {
 	editor.display();
 
 	while (true) {
-		c = _getch();
+		c = _getch();// 只有输入字符时才刷新
 
 		switch (c) {
-			case 8:
+			case 8: // backspace
 				editor.handleBackspace();
 				break;
 
